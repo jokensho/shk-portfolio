@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected projects</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Caveat is served from this site (fonts/), not from Google. SIL Open Font Licence, see fonts/OFL-Caveat.txt */
+@font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/Caveat-latin-variable.woff2") format("woff2")}
+
+/* Postbox red and navy. The page background has five options for the preview switcher. */
+:root{--table:#F3E9D7;--card:#FFFCF5;--ink:#1F2430;--muted:#524F59;--accent:#22385A;--stamp:#A63A2B;--stampink:#fff;--air1:#A63A2B;--air2:#22385A}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--table) radial-gradient(rgba(60,40,20,.06) 1px,transparent 1px) 0 0/4px 4px;color:var(--ink);font:1.05rem/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:.5rem;padding:.5rem .75rem;background:var(--card);color:var(--ink);border:2px solid var(--accent);z-index:20}
+.skip:focus{left:.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hand{font-family:"Caveat","Segoe Print","Bradley Hand",cursive}
+
+/* airmail edge */
+.airmail{height:10px;background:repeating-linear-gradient(-45deg,var(--air1) 0 14px,var(--card) 14px 24px,var(--air2) 24px 38px,var(--card) 38px 48px)}
+
+.page{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.8rem 0 .4rem}
+.name{font-size:2.1rem;line-height:1;color:var(--ink);font-weight:600}
+.postmark{width:5.4rem;height:5.4rem;border:2px solid var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--accent);transform:rotate(-10deg);font:700 .62rem/1.25 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85;box-shadow:inset 0 0 0 4px var(--table),inset 0 0 0 5px var(--accent)}
+.postmark b{display:block;font-size:1.05rem;letter-spacing:.06em}
+
+.hero{padding:1.5rem 0 1rem}
+.hero h1{max-width:60rem}
+h1{font-size:clamp(2.2rem,6.4vw,3.8rem);line-height:1.08;font-weight:400;letter-spacing:-.01em}
+h1 .hand{color:var(--accent);font-size:1.18em;font-weight:600;white-space:nowrap}
+.lede{color:var(--muted);margin-top:1rem;font-size:1.15rem;max-width:36rem}
+.links{margin-top:.9rem;font-family:system-ui,sans-serif;font-size:.95rem;color:var(--muted)}
+
+.group{padding-top:2.2rem}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;margin:0 0 1.1rem .2rem}
+h2{font-size:2.3rem;line-height:1.1;font-weight:600;color:var(--ink)}
+.group-head p{color:var(--muted);font-size:1rem}
+
+.cards{display:grid;gap:1.8rem 1.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr));padding:.4rem .3rem}
+.card{position:relative;background:var(--card);padding:.75rem .75rem 1.1rem;box-shadow:0 1px 2px rgba(40,25,10,.14),0 12px 26px rgba(40,25,10,.14);border-radius:2px}
+.card:nth-child(odd){transform:rotate(-.9deg)}
+.card:nth-child(even){transform:rotate(.8deg)}
+.card:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.shot{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#e1d8c9;border-radius:1px}
+.plate{aspect-ratio:4/3;display:grid;place-content:center;text-align:center;gap:.3rem;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);border-radius:1px}
+.plate span{font:600 2.3rem/1.05 "Caveat","Segoe Print",cursive}
+.plate small{font:.78rem system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cap{padding:.8rem .35rem 0}
+h3{font-size:1.9rem;line-height:1.05;font-weight:600;margin-bottom:.35rem}
+h3 a{color:var(--ink);text-decoration:none}
+h3 a:focus-visible{outline:none}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card:hover h3 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
+.cap p{font-size:1rem}
+.cap::after{content:"";display:block;clear:both}
+.meta{color:var(--muted);font:.82rem/1.4 system-ui,sans-serif;margin-top:.55rem!important}
+.check{margin-top:.55rem!important;padding-top:.5rem;border-top:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);color:var(--muted);font-size:.92rem;font-style:italic}
+
+/* stamp with perforated edge: a dotted border in the card colour bites into the stamp colour */
+.stamp{float:right;margin:.1rem 0 .4rem .6rem;width:3.1rem;height:3.7rem;background:var(--stamp);border:5px dotted var(--card);color:var(--stampink);display:grid;place-items:center;font:700 .6rem/1.1 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(3deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+
+/* the letter */
+.letter{margin:3.5rem auto 1rem;max-width:40rem;background:var(--card);padding:clamp(1.4rem,4vw,2.4rem);box-shadow:0 10px 28px rgba(40,25,10,.14);transform:rotate(.4deg);position:relative}
+.letter h2{margin-bottom:.5rem}
+.letter p{margin-bottom:.8rem}
+.letter .sign{font-size:2rem;color:var(--accent);margin:.2rem 0 0}
+.letter .lines{margin-top:1rem;height:4.2rem;background:repeating-linear-gradient(transparent 0 1.9rem,color-mix(in srgb,var(--muted) 40%,transparent) 1.9rem calc(1.9rem + 1px));max-width:16rem}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
+
+/* preview-only switcher, removed from the final page */
+
+@media (prefers-reduced-motion:no-preference){
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px);box-shadow:0 2px 4px rgba(40,25,10,.16),0 18px 34px rgba(40,25,10,.2)}}
+</style>
+</head>
+<body>
+<a class="skip skip-link" href="#work">Skip to selected work</a>
+
+<div class="airmail" aria-hidden="true"></div>
+
+<div class="page">
+<header>
+<p class="name hand">Application portfolio</p>
+<div class="postmark" aria-hidden="true"><span>Bamberg<b>2026</b></span></div>
+</header>
+
+<div class="hero">
+<h1>Selected <span class="hand">projects</span></h1>
+<p class="lede">Small web pages, apps and a university project.</p>
+<p class="links"><a href="https://github.com/jokensho">GitHub</a></p>
+</div>
+
+<main id="work">
+<section class="group" aria-labelledby="g-web">
+<div class="group-head"><h2 class="hand" id="g-web">Small web pieces</h2><p>Open one and it works right in the browser.</p></div>
+<ul class="cards">
+<li class="card"><img class="shot" src="img/mask-garden.jpg" alt="Mask Garden: a glowing blue freehand curve with a red dot and a yellow patch on a dark canvas." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Web</span><h3 class="hand">Mask Garden</h3><p>Draw one curve and it grows into a colourful shape with its own sound, a small art toy in the spirit of Miró and Matisse cutouts.</p><p class="meta">HTML · CSS · JavaScript · Canvas · Tone.js</p><p class="meta">Link follows soon.</p></div></li>
+<li class="card"><img class="shot" src="img/llull-new.jpg" alt="Llull's Wheel: three concentric rings of letters with one highlighted segment, and the chosen ideas listed beside it." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Web</span><h3 class="hand">Llull's Wheel</h3><p>A working volvelle after Ramon Llull's <em>Ars Brevis</em> (1308): turn three rings and read off the combinations.</p><p class="meta">HTML · CSS · JavaScript</p><p class="meta">Link follows soon.</p></div></li>
+</ul></section>
+
+<section class="group" aria-labelledby="g-apps">
+<div class="group-head"><h2 class="hand" id="g-apps">Apps</h2><p>Built with Flutter, live in the browser.</p></div>
+<ul class="cards">
+<li class="card"><img class="shot" src="img/sunspell-new.jpg" alt="Sunspell on a phone: Berlin, 18 degrees and cloudy, with a note about light rain and a short summary of the day." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">App</span><h3 class="hand"><a href="https://jokensho.github.io/weather-app-web/">Sunspell</a></h3><p>A calm weather app with a day-by-day view and four languages. Weather data from Open-Meteo.</p><p class="meta">Flutter · Dart · web build, Android</p></div></li>
+<li class="card"><img class="shot" src="img/counting-moons.jpg" alt="Counting Moons opening screen: a pale crescent moon with a soft glow on a dark night sky." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">App</span><h3 class="hand"><a href="https://jokensho.github.io/sleep-debt-app-web/">Counting Moons</a></h3><p>A sleep-debt tracker with a moon-phase header, a hand-drawn chart, backup and restore, and four languages.</p><p class="meta">Flutter · Dart · web build, Android</p></div></li>
+<li class="card"><img class="shot" src="img/language-words.jpg" alt="The language app's Words screen: a ring of lit panes for the most frequent French words, and a button to learn the next five." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Soon</span><h3 class="hand">Language learning app</h3><p>An offline Flutter app for learning phrases with spaced repetition. In active development and not yet public; a walkthrough is available on request.</p><p class="meta">Flutter · Dart · local database · FSRS scheduling</p></div></li>
+</ul></section>
+
+<section class="group" aria-labelledby="g-uni">
+<div class="group-head"><h2 class="hand" id="g-uni">University project</h2><p>Image classification, University of Bamberg, xAI course.</p></div>
+<ul class="cards">
+<li class="card"><div class="plate" aria-hidden="true"><span>Image classification</span><small>ResNet · tests · report</small></div><div class="cap"><span class="stamp" aria-hidden="true">Uni</span><h3 class="hand"><a href="https://github.com/Supervised-Soup/supervised-soup-project">Supervised Soup</a></h3><p>A study of how data quality and training strategies affect ResNet image classifiers, with tests, documentation and a project report. Done together on GitHub through pull requests.</p><p class="meta">Python · Git · GitHub</p></div></li>
+</ul></section>
+
+</main>
+
+<footer><p>Plain HTML and CSS, no trackers, no cookies. The handwriting font is served from this site.</p></footer>
+</div>
+<div class="airmail" aria-hidden="true" style="margin-top:0"></div>
+
+</body>
+</html>
