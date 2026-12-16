@@ -10,10 +10,10 @@
 @font-face{font-family:"Caveat";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/Caveat-latin-variable.woff2") format("woff2")}
 
 /* Postbox red and navy. The page background has five options for the preview switcher. */
-:root{--table:#F3E9D7;--card:#FFFCF5;--ink:#1F2430;--muted:#524F59;--accent:#22385A;--stamp:#A63A2B;--stampink:#fff;--air1:#A63A2B;--air2:#22385A}
+:root{--table:#C9D9E8;--card:#FFFCF5;--ink:#1F2430;--muted:#524F59;--accent:#22385A;--stamp:#A63A2B;--stampink:#fff;--air1:#A63A2B;--air2:#22385A}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--table) radial-gradient(rgba(60,40,20,.06) 1px,transparent 1px) 0 0/4px 4px;color:var(--ink);font:1.05rem/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+body{margin:0;background:var(--table);color:var(--ink);font:1.05rem/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
 ul{list-style:none;margin:0;padding:0}
 h1,h2,h3,p{margin:0}
 a{color:var(--accent);text-underline-offset:3px}
@@ -81,12 +81,16 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 @media (prefers-reduced-motion:no-preference){
 .card{transition:transform .2s,box-shadow .2s}
 .card:hover,.card:focus-within{transform:rotate(0) translateY(-4px);box-shadow:0 2px 4px rgba(40,25,10,.16),0 18px 34px rgba(40,25,10,.2)}}
+
+/* decorations: wavy cancellation lines by the postmark, tape on the cards */
+.postmark{position:relative}
+.postmark::before{content:"";position:absolute;right:6.4rem;top:1.2rem;width:4.6rem;height:2.6rem;background:repeating-linear-gradient(transparent 0 .55rem,currentColor .55rem calc(.55rem + 2px));opacity:.55;transform:rotate(8deg)}
+.card::before{content:"";position:absolute;top:-.7rem;left:50%;width:5rem;height:1.5rem;margin-left:-2.5rem;background:rgba(233,214,150,.72);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
 </style>
 </head>
 <body>
 <a class="skip skip-link" href="#work">Skip to selected work</a>
 
-<div class="airmail" aria-hidden="true"></div>
 
 <div class="page">
 <header>
@@ -105,13 +109,12 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 <div class="group-head"><h2 class="hand" id="g-web">Small web pieces</h2><p>Open one and it works right in the browser.</p></div>
 <ul class="cards">
 <li class="card"><img class="shot" src="img/mask-garden.jpg" alt="Mask Garden: a glowing blue freehand curve with a red dot and a yellow patch on a dark canvas." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Web</span><h3 class="hand">Mask Garden</h3><p>Draw one curve and it grows into a colourful shape with its own sound, a small art toy in the spirit of Miró and Matisse cutouts.</p><p class="meta">HTML · CSS · JavaScript · Canvas · Tone.js</p><p class="meta">Link follows soon.</p></div></li>
-<li class="card"><img class="shot" src="img/llull-new.jpg" alt="Llull's Wheel: three concentric rings of letters with one highlighted segment, and the chosen ideas listed beside it." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Web</span><h3 class="hand">Llull's Wheel</h3><p>A working volvelle after Ramon Llull's <em>Ars Brevis</em> (1308): turn three rings and read off the combinations.</p><p class="meta">HTML · CSS · JavaScript</p><p class="meta">Link follows soon.</p></div></li>
 </ul></section>
 
 <section class="group" aria-labelledby="g-apps">
-<div class="group-head"><h2 class="hand" id="g-apps">Apps</h2><p>Built with Flutter, live in the browser.</p></div>
+<div class="group-head"><h2 class="hand" id="g-apps">Apps</h2><p>Built with Flutter. Currently live as web builds in the browser; app store releases are planned.</p></div>
 <ul class="cards">
-<li class="card"><img class="shot" src="img/sunspell-new.jpg" alt="Sunspell on a phone: Berlin, 18 degrees and cloudy, with a note about light rain and a short summary of the day." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">App</span><h3 class="hand"><a href="https://jokensho.github.io/weather-app-web/">Sunspell</a></h3><p>A calm weather app with a day-by-day view and four languages. Weather data from Open-Meteo.</p><p class="meta">Flutter · Dart · web build, Android</p></div></li>
+<li class="card"><img class="shot" src="img/sunspell-sunny.jpg" alt="Sunspell on a phone: Lisbon, 27 degrees and sunny, with a note that no rain is expected." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">App</span><h3 class="hand"><a href="https://jokensho.github.io/weather-app-web/">Sunspell</a></h3><p>A calm weather app with a day-by-day view and four languages. Weather data from Open-Meteo.</p><p class="meta">Flutter · Dart · web build, Android</p></div></li>
 <li class="card"><img class="shot" src="img/counting-moons.jpg" alt="Counting Moons opening screen: a pale crescent moon with a soft glow on a dark night sky." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">App</span><h3 class="hand"><a href="https://jokensho.github.io/sleep-debt-app-web/">Counting Moons</a></h3><p>A sleep-debt tracker with a moon-phase header, a hand-drawn chart, backup and restore, and four languages.</p><p class="meta">Flutter · Dart · web build, Android</p></div></li>
 <li class="card"><img class="shot" src="img/language-words.jpg" alt="The language app's Words screen: a ring of lit panes for the most frequent French words, and a button to learn the next five." loading="lazy"><div class="cap"><span class="stamp" aria-hidden="true">Soon</span><h3 class="hand">Language learning app</h3><p>An offline Flutter app for learning phrases with spaced repetition. In active development and not yet public; a walkthrough is available on request.</p><p class="meta">Flutter · Dart · local database · FSRS scheduling</p></div></li>
 </ul></section>
@@ -119,14 +122,13 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 <section class="group" aria-labelledby="g-uni">
 <div class="group-head"><h2 class="hand" id="g-uni">University project</h2><p>Image classification, University of Bamberg, xAI course.</p></div>
 <ul class="cards">
-<li class="card"><div class="plate" aria-hidden="true"><span>Image classification</span><small>ResNet · tests · report</small></div><div class="cap"><span class="stamp" aria-hidden="true">Uni</span><h3 class="hand"><a href="https://github.com/Supervised-Soup/supervised-soup-project">Supervised Soup</a></h3><p>A study of how data quality and training strategies affect ResNet image classifiers, with tests, documentation and a project report. Done together on GitHub through pull requests.</p><p class="meta">Python · Git · GitHub</p></div></li>
+<li class="card"><div class="plate" aria-hidden="true"><span>Image classification</span><small>ResNet · tests · report</small></div><div class="cap"><span class="stamp" aria-hidden="true">Uni</span><h3 class="hand"><a href="https://github.com/Supervised-Soup/supervised-soup-project">Supervised Soup</a></h3><p>A study of how data quality and training strategies affect ResNet image classifiers, with tests, documentation and a project report. Done together on GitHub through pull requests.</p><p class="meta">Python · wandb · Git · GitHub</p></div></li>
 </ul></section>
 
 </main>
 
 <footer><p>Plain HTML and CSS, no trackers, no cookies. The handwriting font is served from this site.</p></footer>
 </div>
-<div class="airmail" aria-hidden="true" style="margin-top:0"></div>
 
 </body>
 </html>
