@@ -74,7 +74,7 @@ h3 a:focus-visible{outline:none}
 .letter p{margin-bottom:.8rem}
 .letter .sign{font-size:2rem;color:var(--accent);margin:.2rem 0 0}
 .letter .lines{margin-top:1rem;height:4.2rem;background:repeating-linear-gradient(transparent 0 1.9rem,color-mix(in srgb,var(--muted) 40%,transparent) 1.9rem calc(1.9rem + 1px));max-width:16rem}
-footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
+footer{margin-top:1rem;border-top:1px solid color-mix(in srgb,var(--muted) 30%,transparent);padding:1.4rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
 
 /* preview-only switcher, removed from the final page */
 
@@ -86,6 +86,8 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 .postmark{position:relative}
 .postmark::before{content:"";position:absolute;right:6.4rem;top:1.2rem;width:4.6rem;height:2.6rem;background:repeating-linear-gradient(transparent 0 .55rem,currentColor .55rem calc(.55rem + 2px));opacity:.55;transform:rotate(8deg)}
 .card::before{content:"";position:absolute;top:-.7rem;left:50%;width:5rem;height:1.5rem;margin-left:-2.5rem;background:rgba(233,214,150,.72);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
+.foot-link{margin:0 0 .5rem}
+.foot-note{margin:0;font-size:.82rem}
 </style>
 </head>
 <body>
@@ -101,7 +103,6 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 <div class="hero">
 <h1>Selected <span class="hand">projects</span></h1>
 <p class="lede">Small web pages, apps and a university project.</p>
-<p class="links"><a href="https://github.com/jokensho">GitHub</a></p>
 </div>
 
 <main id="work">
@@ -130,7 +131,7 @@ footer{padding:2rem 0 2.5rem;color:var(--muted);font-family:system-ui,sans-serif
 
 </main>
 
-<footer><p>Plain HTML and CSS, no trackers, no cookies. The handwriting font is served from this site.</p></footer>
+<footer><p class="foot-link"><a href="https://github.com/jokensho">My GitHub</a></p><p class="foot-note">This website is written in plain HTML and CSS, with no trackers and no cookies. The handwriting font is served from this site.</p></footer>
 </div>
 
 </body>
